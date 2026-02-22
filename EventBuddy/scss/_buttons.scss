@@ -1,0 +1,58 @@
+// _buttons.scss
+// Button styles with BEM
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.button {
+  @include button-base;
+
+  &--primary {
+    background: $color-primary;
+    color: white;
+
+    &:hover {
+      background: $color-primary-dark;
+      transform: translateY(-1px);
+      box-shadow: $shadow-md;
+    }
+  }
+
+  &--secondary {
+    background: $color-secondary-light;
+    color: white;
+
+    &:hover {
+      background: $color-secondary;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    border: 2px solid $color-border;
+    color: $color-text;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  &--small {
+    padding: 0.5rem 1rem;
+    font-size: $font-size-small;
+  }
+
+  &__icon {
+    font-size: $font-size-large;
+    line-height: 1;
+  }
+
+  &__text {
+    
+  }
+}

@@ -1,0 +1,104 @@
+
+// Main app layout 
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    background: $color-surface;
+    border-bottom: 1px solid $color-border;
+    padding: $spacing-lg $spacing-xl;
+    position: sticky;
+    top: 0;
+    z-index: $z-header;
+    box-shadow: $shadow-sm;
+  }
+
+  &__main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: $spacing-xl;
+    max-width: $breakpoint-wide;
+    width: 100%;
+    margin: 0 auto;
+    padding: $spacing-xl;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      padding: $spacing-md;
+    }
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+
+    @include tablet {
+      order: 2;
+    }
+  }
+
+  &__content {
+    min-height: 500px;
+
+    @include tablet {
+      order: 1;
+    }
+  }
+}
+
+.header {
+  &__container {
+    max-width: $breakpoint-wide;
+    margin: 0 auto;
+    @include flex-between;
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 900;
+    color: $color-primary;
+    letter-spacing: -0.02em;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__button {
+    @include mobile {
+      .button__text {
+        display: none;
+      }
+    }
+  }
+}
+
+.sidebar {
+  &__section {
+    background: $color-surface;
+    border-radius: $radius;
+    padding: $spacing-lg;
+    box-shadow: $shadow-sm;
+
+    @include mobile {
+      padding: $spacing-md;
+    }
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-large;
+    font-weight: 700;
+    margin-bottom: $spacing-lg;
+    color: $color-secondary;
+  }
+}

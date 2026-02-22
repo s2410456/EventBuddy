@@ -1,0 +1,46 @@
+
+// Tag manager Komponenten
+
+@use 'variables' as *;
+
+.tag-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tag-manager-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: $color-background;
+  border-radius: $radius-sm;
+
+  &__name {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  &__count {
+    color: $color-text-light;
+    font-size: $font-size-small;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+}
+
+.tag-manager {
+  &__add {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+  }
+
+  &__input {
+    flex: 1;
+  }
+}

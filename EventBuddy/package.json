@@ -1,0 +1,21 @@
+{
+  "name": "eventbuddy",
+  "version": "1.0.0",
+  "description": "Event and participant management web application",
+  "scripts": {
+    "sass": "sass scss/main.scss styles.css",
+    "sass:watch": "sass --watch scss/main.scss:styles.css",
+    "sass:build": "sass scss/main.scss styles.css --style=compressed"
+  },
+  "devDependencies": {
+    "sass": "^1.70.0"
+  },
+  "keywords": [
+    "event-management",
+    "web-components",
+    "scss",
+    "bem"
+  ],
+  "author": "",
+  "license": "MIT"
+}

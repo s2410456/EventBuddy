@@ -1,0 +1,92 @@
+// _tags.scss
+// Tag components with BEM
+
+@use 'variables' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: $color-primary-light;
+  color: white;
+  border-radius: $radius-full;
+  font-size: $font-size-small;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: $color-primary;
+    transform: translateY(-1px);
+  }
+
+  &--filter {
+    background: $color-border;
+    color: $color-text-light;
+
+    &.tag--active {
+      background: $color-primary;
+      color: white;
+    }
+  }
+
+  &--large {
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  &__remove {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    transition: $transition;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  min-height: 80px;
+  transition: $transition;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: 0.375rem 0.75rem;
+    background: $color-primary-light;
+    color: white;
+    border-radius: $radius-full;
+    font-size: $font-size-small;
+    cursor: pointer;
+  }
+
+  &__available {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-top: $spacing-sm;
+  }
+
+  &__selected {
+    // Container for selected tags
+  }
+}

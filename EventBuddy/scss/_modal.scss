@@ -1,0 +1,161 @@
+
+// Modale Komponenten
+
+@use 'variables' as *;
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  animation: fadeIn 0.3s ease;
+
+  &--visible {
+    display: flex;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  &__container {
+    position: relative;
+    margin: auto;
+    background: $color-surface;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-xl;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+
+    @include mobile {
+      width: 95%;
+      max-height: 95vh;
+    }
+  }
+
+  &__header {
+    padding: $spacing-xl $spacing-xl $spacing-md;
+    border-bottom: 1px solid $color-border;
+
+    @include mobile {
+      padding: $spacing-lg $spacing-md $spacing-md;
+    }
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $color-secondary;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: $color-text-light;
+    cursor: pointer;
+    transition: $transition;
+    padding: $spacing-sm;
+    line-height: 1;
+
+    &:hover {
+      color: $color-text;
+      transform: rotate(90deg);
+    }
+  }
+
+  &__body {
+    padding: $spacing-xl;
+
+    @include mobile {
+      padding: $spacing-md;
+    }
+  }
+
+  &__footer {
+    padding: $spacing-md $spacing-xl $spacing-xl;
+    display: flex;
+    gap: $spacing-md;
+    justify-content: flex-end;
+  }
+}
+
+// Teilnehmer List in Modal
+.participant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: $spacing-sm;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: 0.75rem;
+  background: $color-background;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: $color-border;
+  }
+
+  &--selected {
+    background: $color-primary-light;
+    color: white;
+  }
+
+  &__avatar {
+    @include avatar(40px);
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__name {
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__email {
+    font-size: $font-size-small;
+    opacity: 0.8;
+  }
+
+  &__checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: $color-primary;
+  }
+}
+
+// Confirm Dialog
+.confirm-dialog {
+  &__message {
+    font-size: 1.1rem;
+    color: $color-text;
+    margin-bottom: $spacing-lg;
+    line-height: 1.6;
+  }
+}
+
+@import 'mixins';

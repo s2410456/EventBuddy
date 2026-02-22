@@ -1,0 +1,43 @@
+
+// Base styles and reset
+
+@use 'variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-body;
+  background: $color-background;
+  color: $color-text;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Web Komponente default styles
+event-list,
+event-modal,
+event-detail,
+tag-manager,
+confirm-dialog {
+  display: block;
+}
+
+// Modal custom elements
+event-modal,
+event-detail,
+tag-manager,
+confirm-dialog {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  animation: fadeIn 0.3s ease;
+
+  &.modal--visible {
+    display: flex;
+  }
+}

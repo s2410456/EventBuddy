@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventBuddy - Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app__header">
+            <div class="header__container">
+                <h1 class="header__logo">EventBuddy</h1>
+                <button class="header__button button button--primary" id="createEventBtn">
+                    <span class="button__icon">+</span>
+                    <span class="button__text">Neues Event</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="app__main">
+            <aside class="app__sidebar">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__title">Filter</h3>
+                    
+                    <div class="filter-group">
+                        <label class="filter-group__label">Status</label>
+                        <div class="filter-group__options">
+                            <label class="checkbox" for="status-planned">
+                                <input type="checkbox" class="checkbox__input" id="status-planned" name="status" value="planned" checked>
+                                <span class="checkbox__label">Geplant</span>
+                            </label>
+                            <label class="checkbox" for="status-completed">
+                                <input type="checkbox" class="checkbox__input" id="status-completed" name="status" value="completed" checked>
+                                <span class="checkbox__label">Abgeschlossen</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-group__label">Teilnehmer</label>
+                        <select class="filter-group__select" id="participantFilter">
+                            <option value="">Alle Teilnehmer</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-group__label">Tags</label>
+                        <div class="filter-group__tags" id="tagFilterContainer">
+                            <!-- Tags werden dynamisch eingefügt -->
+                        </div>
+                    </div>
+
+                    <button class="button button--secondary button--full" id="resetFiltersBtn">Filter zurücksetzen</button>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__title">Tags verwalten</h3>
+                    <button class="button button--secondary button--full" id="manageTagsBtn">Tags bearbeiten</button>
+                </div>
+            </aside>
+
+            <div class="app__content">
+                <event-list id="eventList"></event-list>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Modal -->
+    <event-modal id="eventModal"></event-modal>
+
+    <!-- Event Detail Modal -->
+    <event-detail id="eventDetail"></event-detail>
+
+    <!-- Tag Manager Modal -->
+    <tag-manager id="tagManager"></tag-manager>
+
+    <!-- Confirmation Dialog -->
+    <confirm-dialog id="confirmDialog"></confirm-dialog>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

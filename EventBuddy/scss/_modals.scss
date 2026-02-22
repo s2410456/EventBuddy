@@ -1,0 +1,242 @@
+
+
+// Modal Base
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+
+    &--visible {
+        display: flex;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+    }
+
+    &__container {
+        position: relative;
+        margin: auto;
+        background: $color-surface;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-xl;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+
+        @include mobile {
+            width: 95%;
+            max-height: 95vh;
+        }
+    }
+
+    &__header {
+        padding: 2rem 2rem 1rem;
+        border-bottom: 1px solid $color-border;
+
+        @include mobile {
+            padding: 1.5rem 1rem 1rem;
+        }
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: $color-secondary;
+
+        @include mobile {
+            font-size: 1.5rem;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        @include button-reset;
+        font-size: 1.5rem;
+        color: $color-text-light;
+        transition: $transition;
+        padding: 0.5rem;
+        line-height: 1;
+
+        &:hover {
+            color: $color-text;
+            transform: rotate(90deg);
+        }
+    }
+
+    &__body {
+        padding: 2rem;
+
+        @include mobile {
+            padding: 1rem;
+        }
+    }
+
+    &__footer {
+        padding: 1rem 2rem 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+}
+
+// Form Components
+.form-group {
+    margin-bottom: 1.5rem;
+
+    &__label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: $color-secondary;
+        margin-bottom: 0.5rem;
+
+        &--required::after {
+            content: ' *';
+            color: $color-danger;
+        }
+    }
+
+    &__input,
+    &__textarea,
+    &__select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid $color-border;
+        border-radius: $radius-sm;
+        font-family: $font-body;
+        font-size: 0.95rem;
+        transition: $transition;
+
+        &:focus {
+            outline: none;
+            border-color: $color-primary;
+            box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+        }
+    }
+
+    &__textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    &__error {
+        color: $color-danger;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    &__hint {
+        color: $color-text-light;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+}
+
+// Tag Input
+.tag-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    min-height: 80px;
+    transition: $transition;
+
+    &:focus-within {
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    }
+
+    &__item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        background: $color-primary-light;
+        color: white;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        cursor: pointer;
+    }
+
+    &__available {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    &__selected {
+        // Container for selected tags
+    }
+}
+
+// Teilnehmer List
+.participant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.participant-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: $color-background;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+        background: $color-border;
+    }
+
+    &--selected {
+        background: $color-primary-light;
+        color: white;
+    }
+
+    &__avatar {
+        @include circle(40px);
+        background: $color-primary;
+        color: white;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    &__info {
+        flex: 1;
+    }
+
+    &__name {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    &__email {
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+
+    &__checkbox {
+        width: 20px;
+        height: 20px;
+        accent-color: $color-primary;
+    }
+}

@@ -1,0 +1,77 @@
+
+// Form elemente 
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.form-group {
+  margin-bottom: $spacing-lg;
+
+  &__label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: $color-secondary;
+    margin-bottom: $spacing-sm;
+
+    &--required::after {
+      content: ' *';
+      color: $color-danger;
+    }
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    transition: $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    }
+  }
+
+  &__textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  &__error {
+    color: $color-danger;
+    font-size: $font-size-small;
+    margin-top: $spacing-xs;
+  }
+
+  &__hint {
+    color: $color-text-light;
+    font-size: $font-size-small;
+    margin-top: $spacing-xs;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: $color-primary;
+  }
+
+  &__label {
+    font-size: 0.95rem;
+    color: $color-text;
+  }
+}
